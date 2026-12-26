@@ -1,0 +1,150 @@
+[
+  {
+    "name": "独立博客与社区",
+    "desc": "从个人写作、技术社区和独立博客导航里，慢慢找到值得订阅的人。",
+    "tone": "coral",
+    "items": [
+      {
+        "name": "Popsite 博客导航",
+        "link": "https://popsite.cn/links/",
+        "avatar": "",
+        "descr": "认真记录的中文独立博客导航，适合发现长期写作的人。",
+        "tags": ["独立博客", "RSS"]
+      },
+      {
+        "name": "Linux.do",
+        "link": "https://linux.do",
+        "avatar": "",
+        "descr": "Linux、开源、开发与 AI 话题的中文社区，讨论密度很高。",
+        "tags": ["社区", "开源"]
+      },
+      {
+        "name": "阮一峰的网络日志",
+        "link": "https://www.ruanyifeng.com/blog/archives.html",
+        "avatar": "",
+        "descr": "科技、编程与互联网观察；科技爱好者周刊的长期归档入口。",
+        "tags": ["科技观察", "周刊"]
+      },
+      {
+        "name": "胡涂说",
+        "link": "https://hutusi.com/",
+        "avatar": "",
+        "descr": "AI 编程、独立软件、好奇心周刊，以及对生活和工作的思考。",
+        "tags": ["AI 编程", "思考"]
+      }
+    ]
+  },
+  {
+    "name": "周刊与信息雷达",
+    "desc": "每周花一点时间，快速扫过技术、产品、工具和行业的新鲜事。",
+    "tone": "apricot",
+    "items": [
+      {
+        "name": "优质周刊集合",
+        "link": "https://weekly0.com/",
+        "avatar": "",
+        "descr": "汇集科技、独立开发、编程、开源、工具与产品等主题周刊。",
+        "tags": ["周刊导航", "精选"]
+      },
+      {
+        "name": "潮流周刊 · Tw93",
+        "link": "https://weekly.tw93.fun/",
+        "avatar": "",
+        "descr": "每周记录工具、工程、设计和生活，轻松但信息密度很高。",
+        "tags": ["工具", "工程"]
+      },
+      {
+        "name": "中文周刊合辑",
+        "link": "https://github.com/shawnxie94/chinese-weekly-hub",
+        "avatar": "",
+        "descr": "持续收集中文科技、开源、AI 和产品周刊的 GitHub 项目。",
+        "tags": ["GitHub", "周刊导航"]
+      },
+      {
+        "name": "AIToBox 周刊",
+        "link": "https://newsweekly.aitobox.com/",
+        "avatar": "",
+        "descr": "每周 AI 资讯、工具、模型与行业动态，支持 RSS 和邮件订阅。",
+        "tags": ["AI 资讯", "RSS"]
+      }
+    ]
+  },
+  {
+    "name": "Android 与鸿蒙开发",
+    "desc": "面向移动端开发的长期资料库，覆盖 Android、Kotlin、Compose 和鸿蒙生态。",
+    "tone": "sage",
+    "items": [
+      {
+        "name": "扔物线",
+        "link": "https://rengwuxian.com/",
+        "avatar": "",
+        "descr": "深挖 Android、Kotlin、Jetpack Compose，也关注 AI 编程实践。",
+        "tags": ["Android", "Compose"]
+      },
+      {
+        "name": "郭霖的专栏",
+        "link": "https://guolin.blog.csdn.net/?type=blog",
+        "avatar": "",
+        "descr": "Android 开发经典专栏，适合查阅基础原理与工程实践。",
+        "tags": ["Android", "教程"]
+      },
+      {
+        "name": "华为开发者月刊",
+        "link": "https://developer.huawei.com/consumer/cn/monthly",
+        "avatar": "",
+        "avatarMode": "icon",
+        "descr": "华为开发者生态的月度资讯入口，关注鸿蒙与端云协同。",
+        "tags": ["鸿蒙", "官方"]
+      },
+      {
+        "name": "Android Developers",
+        "link": "https://developer.android.com/",
+        "avatar": "",
+        "descr": "Android 官方文档、开发指南和平台最新能力的第一手资料。",
+        "tags": ["Android", "官方"]
+      },
+      {
+        "name": "OpenHarmony 开发者文档",
+        "link": "https://docs.openharmony.cn/",
+        "avatar": "",
+        "descr": "OpenHarmony 官方文档，查阅 ArkTS、系统能力和开发规范。",
+        "tags": ["鸿蒙", "文档"]
+      }
+    ]
+  },
+  {
+    "name": "AI、产品与开源发现",
+    "desc": "追踪 AI 工具、产品趋势和开源项目，把值得试试的东西放进收藏夹。",
+    "tone": "lavender",
+    "items": [
+      {
+        "name": "DecoHack Product Hunt",
+        "link": "https://decohack.com/producthunt/",
+        "avatar": "",
+        "descr": "Product Hunt 中文热榜，也能看到 AI 早报、HN 热榜和独立产品。",
+        "tags": ["产品", "AI"]
+      },
+      {
+        "name": "AIHOT 周报",
+        "link": "https://aihot.news/weekly",
+        "avatar": "",
+        "descr": "聚合 AI 新闻、模型、工具和行业变化，适合快速了解每日热点。",
+        "tags": ["AI", "资讯"]
+      },
+      {
+        "name": "BestBlogs Newsletter",
+        "link": "https://bestblogs.dev/",
+        "avatar": "",
+        "descr": "从中文技术博客中筛选值得阅读的文章，适合做每周阅读补给。",
+        "tags": ["技术博客", "精选"]
+      },
+      {
+        "name": "HelloGitHub",
+        "link": "https://hellogithub.com/",
+        "avatar": "",
+        "descr": "发现有趣、易上手的开源项目，适合寻找灵感和周末小项目。",
+        "tags": ["开源", "项目"]
+      }
+    ]
+  }
+]

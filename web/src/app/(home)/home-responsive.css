@@ -1,0 +1,179 @@
+/* The cream peach desktop is intentionally composed as a loose card desk. */
+/* Below 1120px, switch to a real flow layout so no fixed card can leave the viewport. */
+html[data-theme='cream-peach'] main:has(> .home-cards) {
+	@media (min-width: 900px) and (max-width: 1119px) {
+		.home-cards {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) 240px;
+			grid-template-areas:
+				'art actions'
+				'profile clock'
+				'article calendar'
+				'note note'
+				'filing filing';
+			gap: 24px;
+			width: calc(100vw - 320px);
+			max-width: 760px;
+			margin-left: 296px;
+			padding-top: 112px;
+			padding-bottom: 48px;
+		}
+
+		.home-cards > .card,
+		.home-cards > .home-actions {
+			position: relative !important;
+			inset: auto !important;
+			transform: none !important;
+			width: 100% !important;
+			min-width: 0;
+		}
+
+		.home-cards > .card {
+			height: auto !important;
+			min-height: 0;
+			align-self: start;
+		}
+
+		.home-cards > .card.home-art {
+			grid-area: art;
+			height: 200px !important;
+		}
+
+		.home-cards > .card.home-profile {
+			grid-area: profile;
+			height: 288px !important;
+		}
+
+		.home-cards > .card.home-clock {
+			grid-area: clock;
+			height: 132px !important;
+		}
+
+		.home-cards > .card.home-calendar {
+			grid-area: calendar;
+			height: 286px !important;
+		}
+
+		.home-cards > .card.home-article {
+			grid-area: article;
+			height: 160px !important;
+			padding: 20px;
+		}
+
+		.home-cards > .card.home-note {
+			grid-area: note;
+			height: 160px !important;
+		}
+
+		.home-actions {
+			grid-area: actions;
+			height: 46px;
+			justify-content: flex-start;
+			gap: 8px;
+		}
+
+		.home-cards > .card.home-filing {
+			grid-area: filing;
+			height: 60px !important;
+		}
+
+		.home-nav {
+			position: absolute !important;
+			left: 32px !important;
+			top: 128px !important;
+			width: 240px !important;
+			height: 500px !important;
+			transform: none !important;
+		}
+
+		.home-actions > .card {
+			width: 42px !important;
+			height: 42px !important;
+		}
+
+		.home-actions .home-write {
+			width: 104px;
+			height: 42px !important;
+		}
+	}
+
+	@media (min-width: 640px) and (max-width: 899px) {
+		.home-cards {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr);
+			gap: 20px;
+			width: min(600px, calc(100vw - 32px));
+			margin: 0 auto;
+			padding-top: 104px;
+			padding-bottom: 48px;
+		}
+
+		.home-cards > .card,
+		.home-cards > .home-actions {
+			position: relative !important;
+			inset: auto !important;
+			transform: none !important;
+			width: 100% !important;
+			min-width: 0;
+		}
+
+		.home-cards > .card {
+			height: auto !important;
+			min-height: 0;
+			align-self: start;
+		}
+
+		.home-cards > .card.home-art {
+			order: 1;
+			height: 200px !important;
+		}
+
+		.home-cards > .card.home-profile {
+			order: 2;
+			height: 288px !important;
+		}
+
+		.home-cards > .card.home-article {
+			order: 3;
+			height: 160px !important;
+			padding: 20px;
+		}
+
+		.home-cards > .card.home-note {
+			order: 4;
+			height: 160px !important;
+		}
+
+		.home-cards > .card.home-clock {
+			order: 5;
+			height: 132px !important;
+		}
+
+		.home-cards > .card.home-calendar {
+			order: 6;
+			height: 286px !important;
+		}
+
+		.home-actions {
+			order: 7;
+			height: 46px;
+			justify-content: center;
+			gap: 8px;
+		}
+
+		.home-cards > .card.home-filing {
+			order: 8;
+			height: 60px !important;
+		}
+
+		.home-actions > .card {
+			width: 42px !important;
+			height: 42px !important;
+		}
+
+		.home-actions .home-write {
+			width: 104px;
+			height: 42px !important;
+		}
+	}
+}

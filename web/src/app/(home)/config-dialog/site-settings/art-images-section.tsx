@@ -1,0 +1,200 @@
+'use client'
+
+import { useRef, useState } from 'react'
+import { Check, ImagePlus, Link2, Trash2 } from 'lucide-react'
+import { toast } from 'sonner'
+import { hashFileSHA256 } from '@/lib/file-utils'
+import { Input } from '@/components/ui/input'
+import type { SiteContent } from '@/stores/config-store'
+import type { ArtImageUploads } from './types'
+
+interface ArtImagesSectionProps {
+	formData: SiteContent
+	setFormData: React.Dispatch<React.SetStateAction<SiteContent>>
+	artImageUploads: ArtImageUploads
+	setArtImageUploads: React.Dispatch<React.SetStateAction<ArtImageUploads>>
+}
+
+export function ArtImagesSection({ formData, setFormData, artImageUploads, setArtImageUploads }: ArtImagesSectionProps) {
+	const artInputRef = useRef<HTMLInputElement>(null)
+	const [artUrlInput, setArtUrlInput] = useState('')
+
+	const handleArtFilesSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
+		const files = Array.from(e.target.files || [])
+		if (!files.length) return
+
+		for (const file of files) {
+			if (!file.type.startsWith('image/')) {
+				toast.error('请选择图片文件')
+				continue
+			}
+
+			const hash = await hashFileSHA256(file)
+			const ext = file.name.split('.').pop() || 'png'
+			const id = hash
+			const targetPath = `/images/art/${id}.${ext}`
+			const previewUrl = URL.createObjectURL(file)
+
+			setArtImageUploads(prev => ({
+				...prev,
+				[id]: { type: 'file', file, previewUrl, hash }
+			}))
+
+			setFormData(prev => {
+				const existing = prev.artImages ?? []
+				const filtered = existing.filter(item => item.id !== id)
+				const artImages = [...filtered, { id, url: targetPath }]
+				return {
+					...prev,
+					artImages,
+					currentArtImageId: prev.currentArtImageId || id
+				}
+			})
+		}
+
+		setArtUrlInput('')
+		if (e.currentTarget) e.currentTarget.value = ''
+	}
+
+	const handleArtUrlSubmit = () => {
+		if (!artUrlInput.trim()) {
+			toast.error('请输入图片 URL')
+			return
+		}
+
+		const id = `url-${Date.now()}`
+		setFormData(prev => {
+			const existing = prev.artImages ?? []
+			const artImages = [...existing, { id, url: artUrlInput.trim() }]
+			return {
+				...prev,
+				artImages,
+				currentArtImageId: prev.currentArtImageId || id
+			}
+		})
+
+		setArtUrlInput('')
+	}
+
+	const handleSetCurrentArtImage = (id: string) => {
+		setFormData(prev => ({
+			...prev,
+			currentArtImageId: id
+		}))
+	}
+
+	const handleRemoveArtImage = (id: string) => {
+		const uploadItem = artImageUploads[id]
+		if (uploadItem?.type === 'file') {
+			URL.revokeObjectURL(uploadItem.previewUrl)
+		}
+
+		setArtImageUploads(prev => {
+			const next = { ...prev }
+			delete next[id]
+			return next
+		})
+
+		setFormData(prev => {
+			const existing = prev.artImages ?? []
+			const artImages = existing.filter(item => item.id !== id)
+			const isCurrent = prev.currentArtImageId === id
+			return {
+				...prev,
+				artImages,
+				currentArtImageId: isCurrent ? artImages[0]?.id || '' : prev.currentArtImageId
+			}
+		})
+	}
+
+	const images = formData.artImages ?? []
+
+	return (
+		<div className='space-y-3.5'>
+			<div className='flex items-center justify-between gap-3'>
+				<div>
+					<div className='text-sm font-semibold text-slate-900'>首页首图</div>
+					<div className='mt-0.5 text-[11px] text-slate-400'>点击任意图片切换首页主视觉插画</div>
+				</div>
+				<button
+					type='button'
+					onClick={() => artInputRef.current?.click()}
+					className='inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 shadow-2xs transition-colors hover:bg-slate-50'>
+					<ImagePlus className='h-3.5 w-3.5' />
+					上传图片
+				</button>
+			</div>
+
+			<input ref={artInputRef} type='file' accept='image/*' multiple className='hidden' onChange={handleArtFilesSelect} />
+
+			<div className='grid grid-cols-3 gap-3 sm:grid-cols-4'>
+				{images.map(item => {
+					const isActive = formData.currentArtImageId === item.id
+					const uploadItem = artImageUploads[item.id]
+					const src = uploadItem?.type === 'file' ? uploadItem.previewUrl : item.url
+
+					return (
+						<div
+							key={item.id}
+							className={`group relative h-24 w-full overflow-hidden rounded-xl bg-slate-100 transition-all ${
+								isActive ? 'ring-2 ring-sky-500 ring-offset-2' : 'ring-1 ring-slate-200/90 hover:ring-slate-300'
+							}`}>
+							<button type='button' onClick={() => handleSetCurrentArtImage(item.id)} className='block h-full w-full'>
+								<img src={src} alt='art preview' className='h-full w-full object-cover transition-transform duration-200 group-hover:scale-[1.03]' />
+							</button>
+
+							{isActive && (
+								<span className='pointer-events-none absolute top-1.5 left-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-sky-500 text-white shadow-sm'>
+									<Check className='h-3 w-3 stroke-[2.5]' />
+								</span>
+							)}
+
+							<button
+								type='button'
+								onClick={e => {
+									e.stopPropagation()
+									handleRemoveArtImage(item.id)
+								}}
+								title='删除图片'
+								aria-label='删除首图'
+								className='absolute top-1.5 right-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-black/55 text-white opacity-0 backdrop-blur-xs transition-all group-hover:opacity-100 hover:bg-red-500'>
+								<Trash2 className='h-3 w-3' />
+							</button>
+						</div>
+					)
+				})}
+
+				<button
+					type='button'
+					onClick={() => artInputRef.current?.click()}
+					className='flex h-24 w-full flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-slate-300 bg-slate-50/70 text-slate-400 transition-colors hover:border-sky-400 hover:bg-sky-50/40 hover:text-sky-600'>
+					<ImagePlus className='h-5 w-5' />
+					<span className='text-[11px] font-medium'>添加首图</span>
+				</button>
+			</div>
+
+			<div className='flex items-center gap-2'>
+				<Input
+					type='url'
+					value={artUrlInput}
+					onChange={e => setArtUrlInput(e.target.value)}
+					onKeyDown={e => {
+						if (e.key === 'Enter') {
+							e.preventDefault()
+							handleArtUrlSubmit()
+						}
+					}}
+					placeholder='或粘贴外链图片 URL...'
+					className='flex-1 py-1.5 text-xs'
+				/>
+				<button
+					type='button'
+					onClick={handleArtUrlSubmit}
+					className='inline-flex shrink-0 items-center gap-1 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50'>
+					<Link2 className='h-3.5 w-3.5' />
+					添加
+				</button>
+			</div>
+		</div>
+	)
+}

@@ -1,0 +1,59 @@
+{
+  "meta": {
+    "title": "小白兔与小猪猪",
+    "description": "想要和你一起领会这世间的所有的美好",
+    "username": "XKADPZ"
+  },
+  "theme": {
+    "colorBrand": "#C25A4D",
+    "colorPrimary": "#3E2F2A",
+    "colorSecondary": "#655149",
+    "colorBrandSecondary": "#D89C7A",
+    "colorBg": "#FAF6F1",
+    "colorBorder": "#E6D2C5",
+    "colorCard": "#FFFBF7",
+    "colorArticle": "#FFFCF9"
+  },
+  "backgroundColors": [
+    "#F6D9CF99",
+    "#F2E3C999",
+    "#FAF6F1"
+  ],
+  "artImages": [
+    {
+      "id": "cover",
+      "url": "/img/avatar.jpeg"
+    }
+  ],
+  "currentArtImageId": "cover",
+  "backgroundImages": [
+    {
+      "id": "",
+      "url": ""
+    }
+  ],
+  "currentBackgroundImageId": "",
+  "socialButtons": [
+    {
+      "id": "github",
+      "type": "github",
+      "value": "https://github.com/dpzxka",
+      "label": "Github",
+      "order": 1
+    }
+  ],
+  "clockShowSeconds": false,
+  "summaryInContent": true,
+  "isCachePem": false,
+  "hideEditButton": true,
+  "enableChristmas": false,
+  "defaultCardStyle": "cream-peach",
+  "defaultTheme": "cream-peach",
+  "themeId": "cream-peach",
+  "faviconVersion": 1766659300000,
+  "avatarVersion": 1766659300000,
+  "beian": {
+    "text": "",
+    "link": ""
+  }
+}
